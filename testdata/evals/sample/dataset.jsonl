@@ -1,0 +1,2 @@
+{"id":"greeting-1","input":"Write a short friendly greeting for a new user.","reference":"Friendly one-sentence greeting."}
+{"id":"summary-1","input":"Summarize why automated evals help engineering teams.","reference":"Mentions repeatability and measurable quality over time."}

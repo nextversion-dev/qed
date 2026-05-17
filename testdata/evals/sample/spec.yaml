@@ -1,0 +1,26 @@
+name: sample-eval
+dataset: dataset.jsonl
+output: qed-eval-report.json
+baseline: .qed/baselines/sample-eval.json
+target:
+  provider: openai-compatible
+  model: gpt-4.1-mini
+  base_url: https://api.openai.com/v1
+  api_key_env: OPENAI_API_KEY
+  temperature: 0.2
+  max_tokens: 400
+judge:
+  provider: anthropic
+  model: claude-3-5-sonnet-latest
+  base_url: https://api.anthropic.com/v1
+  api_key_env: ANTHROPIC_API_KEY
+  temperature: 0
+  max_tokens: 300
+  rubric: |
+    Score from 0 to 1.
+    1.0 means the answer is accurate, concise, and directly addresses the prompt.
+    0.5 means partially correct or vague.
+    0.0 means incorrect or irrelevant.
+thresholds:
+  min_average_score: 0.7
+  max_regression_drop: 0.05
